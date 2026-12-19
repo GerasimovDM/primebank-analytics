@@ -49,23 +49,24 @@ End-to-end проект: загрузка «грязных» CSV в PostgreSQL, 
 
 ## Структура репозитория
 sql/
--00_create_mart_clients.sql
--00_create_mart_loans.sql
--00_create_mart_trans.sql
--01_demographics.sql
--02_bank_growth.sql
--03_account_types.sql
--04_card_types.sql
--05_bank_expenses.sql
--06_loan_portfolio.sql
--07_service_improvement.sql
--08_new_products.sql
--09_kpi.sql
--09b_default_losses.sql
--10_ab_tests.sql
--powerbi/
--screenshot_page1.png
--screenshot_page2.png
+  00_Создание витрин mart_clients.sql
+  00_Создание витрин mart_loans.sql
+  00_Создание витрин mart_trans.sql
+  01_demographics.sql
+  02_bank_growth.sql
+  03_account_types.sql
+  04_card_types.sql
+  05_bank_expenses.sql
+  05b_default_losses.sql
+  06_loan_portfolio.sql
+  07_service_improvement.sql
+  08_new_products.sql
+  09_kpi.sql
+  10_ab_tests.sql
+powerbi/
+  screenshot_page1.png
+  screenshot_page2.png
+  PrimeBank_Dashboard.pbix
 
 ## Скриншоты дашборда
 ![Страница 1](screenshot_page1.png)
