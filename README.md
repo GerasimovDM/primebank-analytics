@@ -81,11 +81,12 @@ sql/
   08_new_products.sql
   09_kpi.sql
   10_ab_tests.sql
+README.md
 powerbi/
   screenshot_page1.png
   screenshot_page2.png
   PrimeBank_Dashboard.pbix
-README.md
+Расчёт Z-статистики и p-value для A-B тестов.xlsx
 ```
 ## Скриншоты дашборда
 ![Страница 1](screenshot_page1.png)
