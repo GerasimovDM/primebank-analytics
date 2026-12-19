@@ -85,12 +85,14 @@ README.md
 powerbi/
   screenshot_page1.png
   screenshot_page2.png
+  screenshot_page3.png
   PrimeBank_Dashboard.pbix
 Расчёт Z-статистики и p-value для A-B тестов.xlsx
 ```
 ## Скриншоты дашборда
 ![Страница 1](screenshot_page1.png)
 ![Страница 2](screenshot_page2.png)
+![Страница 3](screenshot_page3.png)
 
 ## Как воспроизвести
 1. Загрузить исходные CSV в PostgreSQL (база `postgres`).
