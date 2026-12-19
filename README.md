@@ -48,6 +48,7 @@ End-to-end проект: загрузка «грязных» CSV в PostgreSQL, 
 **Оговорка:** тесты наблюдательные (без рандомизации), возможны конфаундеры.
 
 ## Структура репозитория
+```
 sql/
   00_Создание витрин mart_clients.sql
   00_Создание витрин mart_loans.sql
@@ -67,7 +68,8 @@ powerbi/
   screenshot_page1.png
   screenshot_page2.png
   PrimeBank_Dashboard.pbix
-
+README.md
+```
 ## Скриншоты дашборда
 ![Страница 1](screenshot_page1.png)
 ![Страница 2](screenshot_page2.png)
