@@ -67,8 +67,8 @@ sql/
 -screenshot_page2.png
 
 ## Скриншоты дашборда
-![Страница 1](powerbi/screenshot_page1.png)
-![Страница 2](powerbi/screenshot_page2.png)
+![Страница 1](screenshot_page1.png)
+![Страница 2](screenshot_page2.png)
 
 ## Как воспроизвести
 1. Загрузить исходные CSV в PostgreSQL (база `postgres`).
