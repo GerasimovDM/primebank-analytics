@@ -1,13 +1,17 @@
-DROP TABLE IF EXISTS mart_trans;
+DROP TABLE IF EXISTS mart_loans;
 
-CREATE TABLE mart_trans AS
+CREATE TABLE mart_loans AS
 SELECT
-    trans_id,
+    loan_id,
     account_id,
-    date::DATE AS trans_date,
-    type,
-    operation,
+    TO_DATE(date, 'YYMMDD') AS start_date,
     amount::NUMERIC AS amount,
-    balance::NUMERIC AS balance
-FROM trans
-WHERE trans_id IS NOT NULL;
+    duration::INT AS duration_month,
+    CASE
+        WHEN status = 'A' THEN 'Paid'
+        WHEN status = 'B' THEN 'Defaulted'
+        WHEN status = 'C' THEN 'Running'
+        WHEN status = 'D' THEN 'Running'
+        ELSE 'Unknown'
+    END AS status_desc
+FROM loan;
