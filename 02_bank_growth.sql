@@ -10,4 +10,4 @@ count(account_id),
 sum(amount)
 from mart_loans
 group by 1,2
-order by 1,2
+order by 1,2;
