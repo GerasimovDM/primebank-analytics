@@ -9,7 +9,7 @@ as Доля_наличных_по_количеству,
 round((sum(amount) filter (where operation = 'Withdrawal in cash')*100/sum(amount)),2)
 as Доля_наличных_по_сумме,
 round(avg(balance),2) as Средний_баланс
-FROM mart_trans 
+FROM mart_trans;
 
 -- 9.2. Клиентские KPI (mart_clients + disp + mart_loans + mart_trans)
 with total as(
@@ -44,7 +44,7 @@ FROM total t
 CROSS JOIN loan l
 CROSS JOIN active a;
 
--- 09. KPI: кредитный портфель (mart_loans)
+-- 9.3 KPI: кредитный портфель (mart_loans)
 Select sum(amount) as Объём_портфеля,
 count(loan_id) as Количество_кредитов ,
 round(avg(amount),2) as Средний_чек ,
