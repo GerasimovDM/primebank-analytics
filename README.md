@@ -4,7 +4,7 @@ End-to-end проект: загрузка «грязных» CSV в PostgreSQL, 
 
 ## Стек
 - PostgreSQL 18 (CTE, оконные функции, FILTER, PERCENTILE_CONT)
-- Power BI Desktop (2 страницы дашборда, DAX-меры)
+- Power BI Desktop (3 страницы дашборда, DAX-меры)
 - Excel (расчёт Z-статистики и p-value для A/B-тестов)
 
 ## Задание (бизнес-контекст)
