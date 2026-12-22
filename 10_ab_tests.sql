@@ -1,18 +1,31 @@
--- 10. A/B-тесты (наблюдательные)
+-- 10b. A/B-тест на уровне счетов (консервативно)
+-- Единица анализа — счёт (account_id), метрика — средний чек
+-- транзакций по счёту. Это устраняет кластеризацию транзакций
+-- внутри одного клиента/счёта.
 -- ============================================================
--- Сравнивает средний чек транзакций по типам карт:
---   gold vs classic, junior vs classic.
--- Для каждой группы считает n, mean, stddev;
--- SE, Z-статистика, lift и p-value считаются в Excel.
--- Оговорка: без рандомизации возможны конфаундеры.
-
-select c.type,
-count(trans_id) as n,
-round(avg(amount),2) as mean,
-round(stddev_samp(amount),2) as stddev
-from card c join disp d
-on c.disp_id=d.disp_id
-join mart_trans mt
-on mt.account_id=d.account_id
-group by c.type
+WITH account_card AS (
+    SELECT DISTINCT ON (d.account_id)
+           d.account_id,
+           c.type
+    FROM card c
+    JOIN disp d ON c.disp_id = d.disp_id
+    ORDER BY d.account_id, c.card_id
+),
+acct_stats AS (
+    SELECT
+        ac.type,
+        mt.account_id,
+        AVG(mt.amount) AS avg_check
+    FROM account_card ac
+    JOIN mart_trans mt ON ac.account_id = mt.account_id
+    GROUP BY ac.type, mt.account_id
+)
+SELECT
+    type,
+    COUNT(*)                       AS n_accounts,
+    ROUND(AVG(avg_check), 2)       AS mean_avg_check,
+    ROUND(STDDEV_SAMP(avg_check), 2) AS sd_avg_check
+FROM acct_stats
+GROUP BY type
+ORDER BY type
 
