@@ -56,4 +56,4 @@ as Default_Rate_по_сумме,
 percentile_cont(0.5) WITHIN GROUP (order by amount)::numeric as Медиана,
 min(amount), max(amount),
 percentile_cont(0.75) WITHIN GROUP (order by amount)::numeric as Перцентиль_75
-from mart_loans
+from mart_loans;
