@@ -23,4 +23,4 @@ group by 1)
 
 select * from card_count cc join card_sums cs 
 on cc.type=cs.type
-order by 2 desc
+order by 2 desc;
