@@ -14,4 +14,4 @@ min(duration_month) as Мин_срок_кредита,
 max(duration_month) as Макс_срок_кредита,
 round(avg(duration_month),2) as Сред_срок_кредита
 from mart_loans 
-where status_desc = 'Defaulted'
+where status_desc = 'Defaulted';
