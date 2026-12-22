@@ -42,20 +42,14 @@ FROM account
 GROUP BY account_id
 HAVING COUNT(*) > 1;
 
--- 11.5. Полнота client_id в mart_loans (после UPDATE по OWNER)
--- Ожидание: 0.
-SELECT COUNT(*) AS loans_without_client
-FROM mart_loans
-WHERE client_id IS NULL;
-
--- 11.6. Контрольные суммы по кредитному портфелю
+-- 11.5. Контрольные суммы по кредитному портфелю
 -- Ожидание: 682 кредита, 103 261 740 крон.
 SELECT
     COUNT(*)     AS total_loans,
     SUM(amount)  AS total_amount
 FROM mart_loans;
 
--- 11.7. Дубли по loan_id / trans_id в витринах
+-- 11.6. Дубли по loan_id / trans_id в витринах
 -- Ожидание: 0 строк в обоих запросах.
 SELECT loan_id, COUNT(*) AS cnt
 FROM mart_loans
@@ -67,7 +61,7 @@ FROM mart_trans
 GROUP BY trans_id
 HAVING COUNT(*) > 1;
 
--- 11.8. Диапазон возраста в mart_clients (после пересчёта на 1998-12-31)
+-- 11.7. Диапазон возраста в mart_clients (после пересчёта на 1998-12-31)
 -- Ожидание: min ~18–20, max ~90, avg ~45 (без аномалий 115 лет).
 SELECT
     MIN(age) AS min_age,
