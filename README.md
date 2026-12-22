@@ -91,6 +91,7 @@ sql/
   08_new_products.sql
   09_kpi.sql
   10_ab_tests.sql
+  11_data_quality_checks.sql
 README.md
 powerbi/
   screenshot_page1.png
