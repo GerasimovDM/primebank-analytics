@@ -81,7 +81,6 @@ End-to-end проект: загрузка «грязных» CSV в PostgreSQL, 
 
 ## Структура репозитория
 ```
-sql/
   00_Создание витрин mart_clients.sql
   00_Создание витрин mart_loans.sql
   00_Создание витрин mart_trans.sql
@@ -98,7 +97,6 @@ sql/
   10_ab_tests.sql
   11_data_quality_checks.sql
 README.md
-powerbi/
   screenshot_page1.png
   screenshot_page2.png
   screenshot_page3.png
@@ -112,7 +110,7 @@ powerbi/
 
 ## Как воспроизвести
 1. Загрузить исходные CSV в PostgreSQL (база `postgres`).
-2. Выполнить скрипты из `sql/` в порядке нумерации.
+2. Выполнить SQL-скрипты в порядке нумерации.
 3. Открыть дашборд в Power BI и обновить данные.
 4. Для A/B-тестов использовать Excel-формулы (SE, Z, p-value) по агрегатам из `10_ab_tests.sql`.
 
