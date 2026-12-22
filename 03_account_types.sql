@@ -21,5 +21,5 @@ group by frequency)
 select ac.frequency, total_accounts, percent, total_sum,
 avg_sum from account_counts ac join transaction_sums ts
 on ac.frequency=ts.frequency
-order by 2 desc
+order by 2 desc;
 
