@@ -96,12 +96,12 @@ End-to-end проект: загрузка «грязных» CSV в PostgreSQL, 
   09_kpi.sql
   10_ab_tests.sql
   11_data_quality_checks.sql
-README.md
+  README.md
   screenshot_page1.png
   screenshot_page2.png
   screenshot_page3.png
   PrimeBank_Dashboard.pbix
-Расчёт Z-статистики и p-value для A-B тестов.xlsx
+  Расчёт Z-статистики и p-value для A-B тестов.xlsx
 ```
 ## Скриншоты дашборда
 ![Страница 1](screenshot_page1.png)
